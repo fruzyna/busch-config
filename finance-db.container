@@ -1,0 +1,27 @@
+[Unit]
+Description=Finance Database
+
+[Container]
+ContainerName=%N
+Image=docker.io/mariadb
+Exec=--transaction-isolation=READ-COMMITTED --binlog-format=ROW
+AutoUpdate=registry
+HealthCmd=healthcheck.sh --connect
+
+UserNS=keep-id:uid=1000,gid=1000
+
+EnvironmentFile=/var/sloan/busch-config/secrets/finance.env
+Environment=MYSQL_DATABASE=finance-db
+Environment=MYSQL_USER=finance
+
+Network=finance.network
+HostName=%N
+
+Volume=/var/sloan/busch-data/finance:/var/lib/mysql:Z
+Volume=/etc/localtime:/etc/localtime:ro
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

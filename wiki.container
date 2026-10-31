@@ -1,0 +1,20 @@
+[Unit]
+Description=Otterwiki Server
+
+[Container]
+ContainerName=%N
+Image=docker.io/redimp/otterwiki:2-slim
+AutoUpdate=registry
+HealthCmd=curl http://127.0.0.1:8080
+
+UserNS=keep-id
+
+PublishPort=8023:8080
+
+Volume=/var/sloan/busch-data/%N:/app-data:Z,U
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

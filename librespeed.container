@@ -1,0 +1,20 @@
+[Unit]
+Description=Librespeed Server
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/linuxserver/librespeed
+AutoUpdate=registry
+HealthCmd=curl http://127.0.0.1:80
+
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Chicago
+
+PublishPort=8022:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

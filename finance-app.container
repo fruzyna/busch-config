@@ -1,0 +1,26 @@
+[Unit]
+Description=Finance Web Server
+Requires=finance-db.service
+After=finance-db.service
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/fruzyna/finance
+AutoUpdate=registry
+HealthCmd=curl http://127.0.0.1:3000
+
+UserNS=keep-id:uid=1000,gid=1000
+
+EnvironmentFile=/var/sloan/busch-config/secrets/finance.env
+
+Network=finance.network
+HostName=%N
+PublishPort=8010:3000
+
+Volume=/var/sloan/busch-config/secrets/sql-config.json:/app/sql-config.json:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
