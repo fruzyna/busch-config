@@ -17,6 +17,7 @@ services:
     volumes:
       - ./nginx:/config/nginx:Z
       - ./pages:/config/pages:Z
+      - ./dns-conf:/config/dns-conf:Z
     ports:
       - 443:443
     restart: always
