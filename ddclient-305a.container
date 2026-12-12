@@ -1,0 +1,20 @@
+[Unit]
+Description=305a.net DDClient
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/linuxserver/ddclient
+AutoUpdate=registry
+
+User=1000:1000
+UserNS=keep-id
+
+Environment=TZ=America/Chicago
+
+Volume=/var/sloan/busch-config/ddclient/305a:/config:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

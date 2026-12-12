@@ -1,0 +1,19 @@
+[Unit]
+Description=Baikal DAV Server
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/aalmenar/baikal:nginx
+AutoUpdate=registry
+HealthCmd=curl http://127.0.0.1:80
+
+PublishPort=8020:80
+
+Volume=/var/sloan/busch-config/%N:/var/www/baikal/config:Z
+Volume=/var/sloan/busch-data/%N:/var/www/baikal/Specific:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

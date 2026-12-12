@@ -1,0 +1,10 @@
+[Unit]
+Description=Finance Network
+After=podman-user-wait-network-online.service
+
+[Network]
+NetworkName=miniflux
+Internal=true
+
+[Install]
+WantedBy=default.target

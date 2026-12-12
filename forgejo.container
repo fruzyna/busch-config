@@ -1,0 +1,21 @@
+[Unit]
+Description=Forgejo
+
+[Container]
+ContainerName=%N
+Image=codeberg.org/forgejo/forgejo:17-rootless
+AutoUpdate=registry
+HealthCmd=curl http://127.0.0.1:3000
+
+UserNS=keep-id:uid=1000,gid=1000
+
+PublishPort=8021:3000
+
+Volume=/var/sloan/busch-data/%N:/var/lib/gitea:Z
+Volume=/etc/localtime:/etc/localtime:ro
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

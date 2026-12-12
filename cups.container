@@ -1,0 +1,25 @@
+[Unit]
+Description=CUPS Print Server
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/fruzyna/cups
+HealthCmd=lpstat -r
+
+# prevent podman from freezing up
+Ulimit=nofile=1024:1024
+
+# prevent SELinux from blocking USB access
+SecurityLabelDisable=true
+
+PublishPort=6310:631
+
+AddDevice=/dev/bus/usb/001/002
+
+Volume=/var/sloan/busch-config/%N:/etc/cups:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

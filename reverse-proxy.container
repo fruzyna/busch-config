@@ -1,0 +1,32 @@
+[Unit]
+Description=Reverse Proxy and Let's Encrypt
+
+[Container]
+ContainerName=%N
+Image=ghcr.io/linuxserver/swag
+AutoUpdate=registry
+HealthCmd=curl https://speed.305a.net
+
+# force container entrypoint to run as normal user
+UserNS=keep-id:uid=1000,gid=1000
+# let s6-overlay start the container as root for it can chown /config
+User=0:0
+
+EnvironmentFile=/var/sloan/busch-config/secrets/lets-encrypt.env
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Chicago
+Environment=VALIDATION=dns
+Environment=DNSPLUGIN=cloudflare
+Environment=URL=305a.net
+Environment=SUBDOMAINS=dav,finance,git,speed,stream,wiki
+
+PublishPort=8443:443
+
+Volume=/var/sloan/busch-config/%N:/config:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
